@@ -16,7 +16,7 @@ Soporta autenticación por:
 - `vialaboris.bat` — Lanzador para Windows (CMD).
 - `vialaboris.ps1` — Lanzador para PowerShell (Windows/Linux/macOS).
 - `windows/` — Versión/packaging para Windows.
-- `android/` — Versión para Android (Kivy + Buildozer) y guía de compilación APK.
+- `android/` — Versión Android APK (Kivy + Buildozer) y versión **Termux** para Android.
 - `docs/` — Guías didácticas en español, inglés y bable.
 - `tests/` — Pruebas básicas del script.
 - `.github/workflows/` — CI y mirror automático.
@@ -137,6 +137,20 @@ vialaboris.bat solicitar --metodo permanente --modo navegador --curso "ingles"
 Ver [android/README_ANDROID.md](android/README_ANDROID.md).
 
 Se incluye una versión Android basada en **Kivy** (`android/main.py`) y configuración `buildozer.spec` para generar APK. La compilación de APK requiere entorno Linux con Buildozer/Android SDK/NDK.
+
+## Android (Termux)
+
+Ver [android/README_TERMUX.md](android/README_TERMUX.md).
+
+Versión para ejecutar directamente en Android con **Termux** (sin compilar APK):
+
+```bash
+pkg install -y python git openssl-tool termux-api
+pip install -r requirements.txt
+bash android/termux_menu.sh
+```
+
+Incluye menú interactivo, apertura del portal con `termux-open-url` y detección de certificados `.p12/.pfx` en rutas de almacenamiento de Termux/Android.
 
 ## Seguridad y privacidad
 

@@ -161,6 +161,17 @@ def detect_cert_files() -> List[CertificateInfo]:
         home / ".afirma" / "certificates",
         home / ".local" / "share" / "certificates",
         Path("/usr/local/share/ca-certificates"),
+        # Termux / Android common locations
+        home / "storage" / "downloads",
+        home / "storage" / "shared" / "Download",
+        home / "storage" / "shared" / "Downloads",
+        home / "storage" / "shared" / "Documents",
+        Path("/sdcard/Download"),
+        Path("/sdcard/Downloads"),
+        Path("/sdcard/Documents"),
+        Path("/storage/emulated/0/Download"),
+        Path("/storage/emulated/0/Downloads"),
+        Path("/storage/emulated/0/Documents"),
     ]
     # Windows common locations
     if platform.system().lower() == "windows":
