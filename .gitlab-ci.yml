@@ -1,0 +1,32 @@
+stages:
+  - test
+  - mirror
+
+test:
+  stage: test
+  image: python:3.12-slim
+  script:
+    - pip install -r requirements.txt
+    - python -m py_compile vialaboris.py
+    - python tests/test_vialaboris.py
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_PIPELINE_SOURCE == "web"
+
+mirror_to_github:
+  stage: mirror
+  image: alpine/git:latest
+  script:
+    - |
+      if [ -z "$GITHUB_MIRROR_TOKEN" ] || [ -z "$GITHUB_MIRROR_REPO" ]; then
+        echo "GITHUB_MIRROR_TOKEN or GITHUB_MIRROR_REPO not set; skipping."
+        exit 0
+      fi
+      git clone --mirror "$CI_REPOSITORY_URL" /tmp/repo.git || true
+      cd /tmp/repo.git
+      git remote add github "https://x-access-token:${GITHUB_MIRROR_TOKEN}@github.com/${GITHUB_MIRROR_REPO}" || git remote set-url github "https://x-access-token:${GITHUB_MIRROR_TOKEN}@github.com/${GITHUB_MIRROR_REPO}"
+      git push --prune github "+refs/heads/*:refs/heads/*" "+refs/tags/*:refs/tags/*"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_PIPELINE_SOURCE == "web"
+  when: on_success
